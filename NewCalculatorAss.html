@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+        background: #dfe6f3;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .calculator {
+        background: #6c7280;
+        padding: 15px;
+        border-radius: 6px;
+        width: 340px;
+    }
+
+    .display {
+        background: #cfd3dc;
+        padding: 10px;
+        border-radius: 3px;
+        margin-bottom: 12px;
+    }
+
+    .display .small {
+        font-size: 14px;
+        color: #444;
+    }
+
+    .display input {
+        width: 100%;
+        border: none;
+        background: transparent;
+        font-size: 32px;
+        text-align: left;
+        outline: none;
+    }
+
+    .keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2px;
+    }
+
+    button {
+        height: 58px;
+        border: none;
+        font-size: 18px;
+        background: #5b1a8a;
+        /* purple */
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        filter: brightness(1.1);
+    }
+
+    .op {
+        background: #d6873b;
+        /* orange */
+        font-size: 20px;
+    }
+
+    .equal {
+        font-weight: bold;
+    }
+</style>
+
+<body>
+    <div class="calculator">
+        <div class="display" id="display">
+            <span class="small"></span>
+            <input type="text" id="inputTag" readonly>
+        </div>
+
+        <div class="keys">
+            <button onclick="press('%')">%</button>
+            <button onclick="press('CE')">CE</button>
+            <button onclick="press('C')">C</button>
+            <button onclick="press('⌫')" class="op">⌫</button>
+
+            <button onclick="press('1/x')">1/x</button>
+            <button onclick="press('^2')">^2</button>
+            <button onclick="press('√')">√</button>
+            <button onclick="press('/')" class="op">÷</button>
+
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button onclick="press('*')" class="op">×</button>
+
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button onclick="press('-')" class="op">−</button>
+
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button onclick="press('+')" class="op">+</button>
+
+            <button onclick="press('+/-')">+/-</button>
+            <button onclick="press('0')">0</button>
+            <button onclick="press('.')">.</button>
+            <button onclick="press('=')" class="op equal">=</button>
+        </div>
+    </div>
+
+</body>
+<script>
+    let input = document.getElementById('inputTag')
+    let display = document.getElementById('display')
+
+    function press(value) {
+         if (input.value === '' && ['=', '%', '√', '^2', '1/x', '+/-'].includes(value)) {
+        return;
+         }  else if(value === '=') {
+            input.value = eval(input.value);
+            return;
+        } else if (value === 'C' || value === 'CE') {
+            input.value = '';
+            return;
+        } else if (value === '⌫') {
+            input.value = input.value.slice(0, -1)
+            return;
+        } else if (value === '%' && input.value !== '') {
+            input.value = eval(input.value + '/100');
+            return;
+        }
+        else if (value === '√' && input.value !== '') {
+            input.value = Math.sqrt(eval(input.value));
+            return;
+        } else if (value === '^2' && input.value !== '') {
+            input.value = Math.pow(eval(input.value), 2);
+            return;
+        } else if (value === '1/x' && input.value !== '') {
+            input.value = 1 / eval(input.value);
+            return;
+        } else if (value === '+/-' && input.value !== '') {
+            input.value = -eval(input.value);
+            return;
+        }
+
+        input.value += value;
+
+
+
+    }
+
+
+</script>
