@@ -124,8 +124,9 @@
     let input = document.getElementById('inputTag')
     let display = document.getElementById('display')
 
+
     function press(value) {
-         if (input.value === '' && ['=', '%', '√', '^2', '1/x', '+/-'].includes(value)) {
+         if (input.value === '' && ['=', '%', '√', '^2', '1/x', '+/-', '/', '*', '+', '-'].includes(value)) {
         return;
          }  else if(value === '=') {
             input.value = eval(input.value);
@@ -137,22 +138,22 @@
             input.value = input.value.slice(0, -1)
             return;
         } else if (value === '%' && input.value !== '') {
-            input.value = eval(input.value + '/100');
+            input.value = Number(input.value) / 100;
             return;
         }
         else if (value === '√' && input.value !== '') {
-            input.value = Math.sqrt(eval(input.value));
+            input.value = Math.sqrt(Number(input.value));
             return;
         } else if (value === '^2' && input.value !== '') {
-            input.value = Math.pow(eval(input.value), 2);
+            input.value = Math.pow(Number(input.value), 2);
             return;
         } else if (value === '1/x' && input.value !== '') {
-            input.value = 1 / eval(input.value);
+            input.value = 1 / Number(input.value);
             return;
         } else if (value === '+/-' && input.value !== '') {
-            input.value = -eval(input.value);
+            input.value = -Number(input.value);
             return;
-        }
+        } 
 
         input.value += value;
 
